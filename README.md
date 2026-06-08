@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ABC Cars — Luxury Event Cars in Tiruchirappalli (Trichy)
 
-## Getting Started
+🌐 **Live site: [www.abccars.in](https://www.abccars.in)**
 
-First, run the development server:
+Marketing website for **ABC Cars**, a luxury car rental service for events
+(weddings, corporate events, VIP services, birthdays & celebrations) based in
+Tiruchirappalli (Trichy), Tamil Nadu, India.
+
+## Tech stack
+
+- **Next.js 16** (App Router) with **static export** (`output: "export"`)
+- **Tailwind CSS v4** + shadcn/ui
+- **Framer Motion** (`motion`) for scroll animations
+- Plain `<img>` assets for static-host compatibility
+
+## Hosting
+
+- **Live:** [www.abccars.in](https://www.abccars.in) — hosted on **Cloudflare Pages**
+  (apex `abccars.in` 301-redirects to `www`)
+- Source backup: this GitHub repository
+
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build & deploy
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build                                            # emits static site to out/
+npx wrangler pages deploy out --project-name=abc-cars --branch=main
+```
 
-## Learn More
+## Project layout
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app/` — pages, layout, global styles, favicon
+- `src/components/site/` — all homepage sections (Header, Hero, Fleet, Add-ons, etc.)
+- `src/lib/site.ts` — central business config (name, phone, WhatsApp, email, address, services)
+- `public/fleet/` — fleet & add-on photos
