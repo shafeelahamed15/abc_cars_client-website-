@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+.vercel
+
+# dev screenshot artifacts (Playwright visual checks)
+/scripts/shots/
